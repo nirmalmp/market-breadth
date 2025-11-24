@@ -155,20 +155,12 @@
         };
       }
 
+      // Dynamic Y zoom behavior (unchanged)
       function addDynamicZoom(chart, dates, values) {
         chart.on("datazoom", function () {
-          const opt = chart.getOption();
-          const dz = opt.dataZoom[0];
-
-          // --- Keep right side sticky ---
-          dz.end = 100;
-
-          chart.setOption({ dataZoom: [dz] });
-
-          const startPercent = dz.start;
-          const endPercent = dz.end;
-
+          const { start: startPercent, end: endPercent } = chart.getOption().dataZoom[0];
           const fullData = dates.map((date, i) => [date, values[i]]);
+
           const total = fullData.length;
           const startIndex = Math.floor((startPercent / 100) * total);
           const endIndex = Math.ceil((endPercent / 100) * total);
